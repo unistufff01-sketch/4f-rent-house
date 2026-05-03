@@ -1,0 +1,44 @@
+4F Kiraya Ghar - Setup & Rules Guide
+
+--- SQL QUERIES FOR SUPABASE (Copy & Run) ---
+
+CREATE TABLE IF NOT EXISTS properties (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  owner_id UUID NOT NULL,
+  name TEXT NOT NULL,
+  address TEXT NOT NULL,
+  base_rent DECIMAL NOT NULL,
+  currency TEXT DEFAULT 'PKR',
+  logo_url TEXT,
+  primary_color TEXT DEFAULT '#1d4ed8',
+  payment_mode TEXT DEFAULT 'both',
+  auto_increment BOOLEAN DEFAULT true,
+  rent_increment_percentage INTEGER DEFAULT 10,
+  ai_damage BOOLEAN DEFAULT false,
+  legal_notice BOOLEAN DEFAULT false,
+  vendor_marketplace BOOLEAN DEFAULT false,
+  whatsapp_bot BOOLEAN DEFAULT false,
+  owner_jazzcash TEXT,
+  owner_easypaisa TEXT,
+  owner_bank_details TEXT,
+  late_fee_fixed DECIMAL DEFAULT 500,
+  late_fee_percentage DECIMAL DEFAULT 0,
+  owner_display_name TEXT DEFAULT 'Ifthikhar Uddin Farooqui',
+  rules_and_protocols TEXT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+--- RULES AND PROTOCOLS (Karayedaron ke liye Qawaneen) ---
+
+Aap jab tak 4F Kiraya Ghar ke muqeem hain, aap ko niche diye gaye qawaneen (rules) ki pabandi karni hogi:
+
+1. Rent ki Tareekh: Har mahine ki 5 tareekh se pehle rent lazmi jama karana hoga. 5 tareekh ke baad 500 PKR late fee automatically lag jaye gi.
+2. Digital Proof: Agar aap bank ya JazzCash se rent bhejte hain, to screenshot foran app par upload karein.
+3. Ghar ki Safai: Ghar ki safai aur hifazat karayedar ki zimmedari hai. Deewaron par kante ya nishan lagane ki ijazat nahi hai.
+4. Maintenance: Kisi bhi kism ke maslay (bijli, pani) ke liye app par "Issue uthao" ka option istemal karein.
+5. Mehman: Zyada din ke liye mehman rakhne se pehle manager ya malik ko itla dena zaroori hai.
+6. Agreement Renewal: Agreement khatam hone par rent mein pehle se tay shuda (10% - 15%) izafa kiya jaye ga.
+7. Security Deposit: Ghar chorte waqt agar koi damage paya gaya (AI system ki checking ke baad), to repair ki raqam security deposit se kaati jaye gi.
+8. Shor o Gul: Neighbors ka khayal rakhein, raat 10 baje ke baad shor o gul se gurez karein.
+
+--- END OF GUIDE ---
